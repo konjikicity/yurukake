@@ -54,8 +54,7 @@ describe("CategoryManager", () => {
       />
     );
     const user = userEvent.setup();
-    const deleteButtons = screen.getAllByRole("button", { name: "削除" });
-    await user.click(deleteButtons[0]);
+    await user.click(screen.getByRole("button", { name: "食費を削除" }));
 
     expect(onDelete).toHaveBeenCalledWith(1);
   });

@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { groupItemsByCategory } from "@/lib/group-items";
 import { yen } from "@/lib/format";
 import type { Category, Item } from "@/types";
@@ -10,8 +12,8 @@ import ItemRow from "./ItemRow";
 import AddItemForm from "./AddItemForm";
 
 const ACCENT = {
-  income: { title: "text-income-text", dot: "bg-income" },
-  expense: { title: "text-expense-text", dot: "bg-expense" },
+  income: { title: "text-income-text", dot: "bg-income", button: "bg-income text-income-foreground hover:bg-income/85" },
+  expense: { title: "text-expense-text", dot: "bg-expense", button: "bg-expense text-expense-foreground hover:bg-expense/85" },
 } as const;
 
 type Props = {
@@ -42,39 +44,50 @@ export default function ItemSection({
     setShowForm(false);
   };
 
+  const total = items.reduce((sum, i) => sum + i.amount, 0);
+
   return (
-    <div className="space-y-3">
-      <div className="flex items-center gap-2">
-        <h2 className={`text-xl font-bold ${colors.title}`}>{title}</h2>
+    <Card>
+      <CardHeader className="flex flex-row items-center justify-between gap-2">
+        <div className="flex items-baseline gap-3">
+          <h2 className={cn("text-xl font-bold", colors.title)}>{title}</h2>
+          <span className="text-sm font-medium text-muted-foreground tabular-nums">{yen(total)}</span>
+        </div>
         <Button
-          size="icon"
-          variant="ghost"
-          className="size-11"
+          className={cn("h-11 rounded-full px-4 font-bold md:h-9", showForm ? "" : colors.button)}
+          variant={showForm ? "outline" : "default"}
           onClick={() => setShowForm(!showForm)}
-          aria-label="追加"
+          aria-expanded={showForm}
         >
-          <Plus className="size-4" />
+          {showForm ? <X className="size-4" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
+          {showForm ? "とじる" : "追加"}
         </Button>
-      </div>
-      <div className="space-y-4">
-        {groups.length === 0 && (
-          <p className="text-sm text-muted-foreground">まだ登録がありません</p>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {showForm && (
+          <div className="rounded-xl bg-muted/60 p-3">
+            <AddItemForm onAdd={handleAddAndClose} categories={categories} autoFocus />
+          </div>
+        )}
+        {groups.length === 0 && !showForm && (
+          <p className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted-foreground">
+            まだ登録がありません
+          </p>
         )}
         {groups.map((group) => (
           <div key={group.categoryId ?? "uncategorized"}>
-            <div className="flex items-center gap-2 mb-1">
+            <div className="mb-1 flex items-center gap-2">
               <span
-                className={`w-3 h-3 rounded-full inline-block ${group.categoryColor ? "" : colors.dot}`}
+                className={cn("size-2.5 shrink-0 rounded-full", group.categoryColor ? "" : colors.dot)}
                 style={group.categoryColor ? { backgroundColor: group.categoryColor } : undefined}
+                aria-hidden="true"
               />
-              <span className="text-sm font-semibold text-muted-foreground">
-                {group.categoryName}
-              </span>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-sm font-bold">{group.categoryName}</span>
+              <span className="text-xs text-muted-foreground tabular-nums">
                 ({yen(group.items.reduce((s, i) => s + i.amount, 0))})
               </span>
             </div>
-            <div className="pl-5">
+            <div className="pl-4.5">
               {group.items.map((item) => (
                 <ItemRow
                   key={item.id}
@@ -88,8 +101,7 @@ export default function ItemSection({
             </div>
           </div>
         ))}
-      </div>
-      {showForm && <AddItemForm onAdd={handleAddAndClose} categories={categories} autoFocus />}
-    </div>
+      </CardContent>
+    </Card>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ChevronRight, Landmark } from "lucide-react";
 import { useAccountBalance } from "@/hooks/use-account-balance";
 import { useSummary } from "@/hooks/use-summary";
 import { yen } from "@/lib/format";
@@ -9,16 +10,25 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const TITLE = "現在の口座残高";
 
-export default function AccountBalanceCard() {
+function Title() {
+  return (
+    <CardTitle className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+      <Landmark className="size-4" aria-hidden="true" />
+      {TITLE}
+    </CardTitle>
+  );
+}
+
+export default function AccountBalanceCard({ className }: { className?: string }) {
   const { data: balance, isLoading } = useAccountBalance();
   const { data: summary } = useSummary(balance?.year ?? null);
   const monthBalance = summary?.find((s) => s.month === balance?.month)?.balance;
 
   if (isLoading) {
     return (
-      <Card>
+      <Card className={className}>
         <CardHeader>
-          <CardTitle className="text-base">{TITLE}</CardTitle>
+          <Title />
         </CardHeader>
         <CardContent>
           <Skeleton className="h-8 w-40" />
@@ -29,9 +39,9 @@ export default function AccountBalanceCard() {
 
   if (balance?.amount == null) {
     return (
-      <Card>
+      <Card className={className}>
         <CardHeader>
-          <CardTitle className="text-base">{TITLE}</CardTitle>
+          <Title />
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground">
@@ -46,13 +56,13 @@ export default function AccountBalanceCard() {
   }
 
   return (
-    <Card>
+    <Card className={className}>
       <CardHeader>
-        <CardTitle className="text-base">{TITLE}</CardTitle>
+        <Title />
       </CardHeader>
-      <CardContent className="flex flex-wrap items-baseline justify-between gap-2">
+      <CardContent className="flex flex-1 flex-col gap-3">
         <div>
-          <p className="text-2xl font-bold text-primary-text tabular-nums">
+          <p className="text-3xl font-bold tracking-tight text-foreground tabular-nums">
             {yen(balance.amount)}
           </p>
           {balance.updated_on && (
@@ -61,16 +71,18 @@ export default function AccountBalanceCard() {
             </p>
           )}
           {monthBalance != null && monthBalance < 0 && (
-            <p className="text-sm text-expense-text mt-1 tabular-nums">
+            <p className="mt-2 rounded-lg bg-expense/15 px-2 py-1 text-sm text-expense-text tabular-nums">
               収支 {yen(monthBalance)} → 差引後 {yen(balance.amount + monthBalance)}
             </p>
           )}
         </div>
-        {!balance.is_current && (
-          <Link href="/mypage" className="text-sm text-primary-text hover:underline">
-            更新する
-          </Link>
-        )}
+        <Link
+          href="/mypage"
+          className="mt-auto inline-flex min-h-11 items-center gap-1 self-start rounded-lg text-sm text-primary-text outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          {balance.is_current ? "残高を更新する" : "今月の残高を入力する"}
+          <ChevronRight className="size-4" aria-hidden="true" />
+        </Link>
       </CardContent>
     </Card>
   );

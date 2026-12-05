@@ -15,6 +15,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { CategorySeries, CategoryYearlySummary } from "@/types";
+import { axisTick, legendText, manYen, tooltipStyle } from "@/lib/chart";
 
 type Props = {
   data: CategoryYearlySummary | undefined;
@@ -26,27 +27,26 @@ const fallbackColor = (index: number) => `var(--chart-${(index % 8) + 1})`;
 function axes(series: CategorySeries[]) {
   return (
     <>
-      <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.3} />
-      <XAxis dataKey="month" tickFormatter={(m) => `${m}月`} tickLine={false} axisLine={false} fontSize={12} />
-      <YAxis
-        tickLine={false}
-        axisLine={false}
-        fontSize={12}
-        width={48}
-        tickFormatter={(v) => (v >= 10000 ? `${Math.round(v / 10000)}万` : String(v))}
-      />
+      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+      <XAxis dataKey="month" tickFormatter={(m) => `${m}月`} tickLine={false} axisLine={false} tick={axisTick} interval={0} />
+      <YAxis tickLine={false} axisLine={false} tick={axisTick} width={44} tickFormatter={manYen} />
       <Tooltip
-        formatter={(value, name) => [`${Number(value).toLocaleString()}円`, name]}
+        formatter={(value, name) => [`${Number(value).toLocaleString()}円`, series.find((s) => s.key === name)?.name ?? name]}
         labelFormatter={(m) => `${m}月`}
+        {...tooltipStyle}
       />
-      <Legend formatter={(key) => series.find((s) => s.key === key)?.name ?? key} />
+      <Legend
+        iconType="circle"
+        iconSize={10}
+        formatter={(key) => legendText(series.find((s) => s.key === key)?.name ?? key)}
+      />
     </>
   );
 }
 
 export default function CategoryYearChart({ data, isLoading }: Props) {
   if (isLoading) {
-    return <Skeleton className="aspect-[4/3] w-full rounded-xl md:aspect-[16/7]" />;
+    return <Skeleton className="h-64 w-full rounded-xl md:h-72" />;
   }
 
   const series = data?.series ?? [];
@@ -57,13 +57,13 @@ export default function CategoryYearChart({ data, isLoading }: Props) {
 
   return (
     <Tabs defaultValue="stacked">
-      <TabsList>
+      <TabsList className="self-end">
         <TabsTrigger value="stacked">積み上げ</TabsTrigger>
         <TabsTrigger value="line">折れ線</TabsTrigger>
       </TabsList>
 
       <TabsContent value="stacked">
-        <div className="aspect-[4/3] w-full md:aspect-[16/7]">
+        <div className="h-64 w-full md:h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data?.data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
               {axes(series)}
@@ -82,7 +82,7 @@ export default function CategoryYearChart({ data, isLoading }: Props) {
       </TabsContent>
 
       <TabsContent value="line">
-        <div className="aspect-[4/3] w-full md:aspect-[16/7]">
+        <div className="h-64 w-full md:h-72">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data?.data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
               {axes(series)}

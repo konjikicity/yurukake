@@ -1,5 +1,6 @@
 "use client";
 
+import { CalendarPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type Props = {
@@ -11,8 +12,9 @@ export default function ApplyTemplatesButton({ onApply }: Props) {
     <Button
       onClick={onApply}
       variant="outline"
-      className="border-expense text-expense-text hover:bg-expense hover:text-expense-foreground"
+      className="h-11 rounded-full border-expense px-4 font-bold text-expense-text hover:bg-expense hover:text-expense-foreground"
     >
+      <CalendarPlus className="size-4" aria-hidden="true" />
       固定費を一括登録
     </Button>
   );

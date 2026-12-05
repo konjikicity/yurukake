@@ -26,33 +26,35 @@ export default function ItemRow({ id, name, amount, onDelete, onUpdate }: Props)
 
   if (editing) {
     return (
-      <div className="flex flex-wrap items-center gap-2 py-2">
+      <div className="flex flex-wrap items-center gap-2 rounded-xl bg-muted/60 p-2">
         <Input
           value={editName}
           onChange={(e) => setEditName(e.target.value)}
-          className="flex-1 min-w-0"
+          aria-label="項目名"
+          className="h-11 min-w-0 flex-1 bg-card"
         />
         <Input
           type="number"
           inputMode="numeric"
           value={editAmount}
           onChange={(e) => setEditAmount(e.target.value)}
-          className="w-24 sm:w-32"
+          aria-label="金額"
+          className="h-11 w-28 bg-card sm:w-32"
         />
         <div className="flex gap-2">
-          <Button size="sm" onClick={handleSave}>保存</Button>
-          <Button size="sm" variant="outline" onClick={() => setEditing(false)}>取消</Button>
+          <Button className="h-11 rounded-full px-4 font-bold" onClick={handleSave}>保存</Button>
+          <Button className="h-11 rounded-full px-4" variant="ghost" onClick={() => setEditing(false)}>取消</Button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex items-center justify-between gap-2 py-2 border-b border-border last:border-b-0">
-      <span className="truncate min-w-0">{name}</span>
-      <div className="flex items-center gap-2 shrink-0">
+    <div className="group/row -mx-2 flex items-center justify-between gap-2 rounded-lg px-2 transition-colors hover:bg-muted/60">
+      <span className="min-w-0 truncate">{name}</span>
+      <div className="flex shrink-0 items-center">
         <span
-          className="font-bold cursor-pointer hover:text-primary-text"
+          className="mr-1 cursor-pointer font-bold tabular-nums hover:text-primary-text"
           onClick={() => setEditing(true)}
         >
           {yen(amount)}
@@ -60,7 +62,7 @@ export default function ItemRow({ id, name, amount, onDelete, onUpdate }: Props)
         <Button
           size="icon"
           variant="ghost"
-          className="size-11"
+          className="size-11 text-muted-foreground hover:text-foreground md:size-9"
           onClick={() => setEditing(true)}
           aria-label="編集"
         >
@@ -69,7 +71,7 @@ export default function ItemRow({ id, name, amount, onDelete, onUpdate }: Props)
         <Button
           size="icon"
           variant="ghost"
-          className="size-11 text-destructive hover:text-destructive"
+          className="size-11 text-muted-foreground hover:bg-destructive/10 hover:text-destructive md:size-9"
           onClick={() => onDelete(id)}
           aria-label="削除"
         >

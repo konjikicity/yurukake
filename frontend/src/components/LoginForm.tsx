@@ -6,8 +6,8 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { login } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { LogIn, Loader2 } from "lucide-react";
+import FormField from "@/components/FormField";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 type FieldErrors = Record<string, string[]>;
@@ -39,58 +39,49 @@ export default function LoginForm() {
   };
 
   return (
-    <Card className="w-full max-w-md mx-auto shadow-lg">
-      <CardHeader className="text-center pb-2">
-        <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-          <svg className="w-7 h-7 text-primary-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-            <polyline points="10 17 15 12 10 7" />
-            <line x1="15" y1="12" x2="3" y2="12" />
-          </svg>
+    <Card className="mx-auto w-full max-w-md shadow-sm">
+      <CardHeader className="pt-4 text-center">
+        <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-2xl bg-accent text-primary-text">
+          <LogIn className="size-6" aria-hidden="true" />
         </div>
-        <CardTitle className="text-2xl">ログイン</CardTitle>
-        <p className="text-sm text-muted-foreground mt-1">アカウントにログインしてください</p>
+        <CardTitle className="text-2xl font-bold">
+          <h1>ログイン</h1>
+        </CardTitle>
+        <p className="mt-1 text-sm text-muted-foreground">おかえりなさい。今日もゆるくつけましょう</p>
       </CardHeader>
-      <CardContent>
+      <CardContent className="px-6 pb-4">
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="email">メールアドレス</Label>
-            <Input
-              id="email"
-              type="email"
-              placeholder="mail@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-            {fieldErrors.email?.map((msg) => (
-              <p key={msg} className="text-sm text-destructive">{msg}</p>
-            ))}
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">パスワード</Label>
-            <Input
-              id="password"
-              type="password"
-              placeholder="パスワードを入力"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-            {fieldErrors.password?.map((msg) => (
-              <p key={msg} className="text-sm text-destructive">{msg}</p>
-            ))}
-          </div>
-          <Button type="submit" className="w-full" disabled={loading}>
+          <FormField
+            id="email"
+            label="メールアドレス"
+            type="email"
+            autoComplete="email"
+            placeholder="mail@example.com"
+            value={email}
+            onChange={setEmail}
+            errors={fieldErrors.email}
+          />
+          <FormField
+            id="password"
+            label="パスワード"
+            type="password"
+            autoComplete="current-password"
+            placeholder="パスワードを入力"
+            value={password}
+            onChange={setPassword}
+            errors={fieldErrors.password}
+          />
+          <Button type="submit" className="h-11 w-full rounded-full font-bold" disabled={loading}>
+            {loading && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
             {loading ? "ログイン中..." : "ログイン"}
           </Button>
-          <p className="text-center text-sm text-muted-foreground">
-            アカウントをお持ちでない方は
-            <Link href="/register" className="text-primary-text hover:underline ml-1">
-              新規登録
-            </Link>
-          </p>
         </form>
+        <div className="mt-6 border-t pt-4 text-center text-sm text-muted-foreground">
+          アカウントをお持ちでない方は
+          <Link href="/register" className="ml-1 inline-flex min-h-11 items-center font-bold text-primary-text hover:underline">
+            新規登録
+          </Link>
+        </div>
       </CardContent>
     </Card>
   );

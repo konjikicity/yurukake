@@ -28,10 +28,10 @@ function CategoryChip({ label, color, pressed, onClick }: ChipProps) {
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors",
+        "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 md:min-h-9",
         pressed
-          ? "border-primary bg-primary/15 font-medium text-foreground"
-          : "border-border text-muted-foreground hover:bg-muted"
+          ? "border-primary bg-primary/15 font-bold text-foreground"
+          : "border-border bg-card text-muted-foreground hover:bg-muted"
       )}
     >
       <span
@@ -60,7 +60,7 @@ export default function AddItemForm({ onAdd, categories, autoFocus }: Props) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-2">
+    <form onSubmit={handleSubmit} className="space-y-3">
       {categories && categories.length > 0 && (
         <div className="flex flex-wrap gap-2">
           <CategoryChip
@@ -85,18 +85,20 @@ export default function AddItemForm({ onAdd, categories, autoFocus }: Props) {
           inputMode="numeric"
           min={0}
           placeholder="金額"
+          aria-label="金額"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
           autoFocus={autoFocus}
-          className="h-11 w-28 sm:w-32"
+          className="h-11 w-28 bg-card sm:w-32"
         />
         <Input
           placeholder="項目名（なくてもOK）"
+          aria-label="項目名"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="h-11 flex-1 min-w-0"
+          className="h-11 min-w-0 grow basis-40 bg-card"
         />
-        <Button type="submit" className="h-11">
+        <Button type="submit" className="h-11 grow rounded-full px-5 font-bold sm:grow-0">
           追加
         </Button>
       </div>

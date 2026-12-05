@@ -11,9 +11,10 @@ export default function YearSelector({ year, onChange }: Props) {
 
   return (
     <select
+      aria-label="表示する年"
       value={year}
       onChange={(e) => onChange(Number(e.target.value))}
-      className="rounded-lg border border-border bg-card px-4 py-2 text-lg font-bold"
+      className="min-h-11 rounded-full border border-border bg-card px-4 text-base font-bold tabular-nums outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
     >
       {years.map((y) => (
         <option key={y} value={y}>

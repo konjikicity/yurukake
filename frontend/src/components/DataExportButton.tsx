@@ -35,6 +35,7 @@ export default function DataExportButton({ year }: Props) {
   return (
     <Button
       variant="outline"
+      className="h-11 rounded-full px-5"
       onClick={() => {
         setDownloading(true);
         handleDownload();

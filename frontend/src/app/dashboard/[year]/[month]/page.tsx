@@ -2,6 +2,8 @@
 
 import { use } from "react";
 import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 import { useIncomeItems, useExpenseItems } from "@/hooks/use-items";
 import { useCategorySummary } from "@/hooks/use-categories";
 import IncomeSection from "@/components/IncomeSection";
@@ -37,10 +39,14 @@ export default function MonthDetailPage({ params }: Props) {
     });
 
   return (
-    <div className="p-4 md:p-8 max-w-4xl mx-auto">
-      <div className="flex flex-col gap-3 mb-8 md:flex-row md:items-center md:justify-between md:gap-0">
-        <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
-          <Link href="/dashboard" className="text-primary-text hover:underline text-sm">
+    <div className="mx-auto max-w-6xl space-y-6 p-4 md:p-8">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <Link
+            href="/dashboard"
+            className="-ml-1 inline-flex min-h-11 items-center gap-0.5 rounded-lg pr-2 text-sm text-primary-text outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <ChevronLeft className="size-4" aria-hidden="true" />
             ダッシュボードへ戻る
           </Link>
           <MonthNav year={year} month={month} />
@@ -48,26 +54,30 @@ export default function MonthDetailPage({ params }: Props) {
         <ApplyTemplatesButton onApply={handleApplyTemplates} />
       </div>
 
-      <div className="mb-4">
-        <SummaryBar income={totalIncome} expense={totalExpense} />
-      </div>
+      <SummaryBar income={totalIncome} expense={totalExpense} />
 
-      <div className="mb-8">
-        <AccountBalanceCard />
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-8">
-        <IncomeSection year={year} month={month} />
-        <ExpenseSection year={year} month={month} />
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-8 mt-8">
-        {incomeSummary && incomeSummary.length > 0 && (
-          <CategoryPieChart data={incomeSummary} title="収入カテゴリー" />
-        )}
-        {expenseSummary && expenseSummary.length > 0 && (
-          <CategoryPieChart data={expenseSummary} title="支出カテゴリー" />
-        )}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+        <div className="space-y-6">
+          <IncomeSection year={year} month={month} />
+          <ExpenseSection year={year} month={month} />
+        </div>
+        <aside className="space-y-6">
+          <AccountBalanceCard />
+          {expenseSummary && expenseSummary.length > 0 && (
+            <Card>
+              <CardContent>
+                <CategoryPieChart data={expenseSummary} title="支出カテゴリー" />
+              </CardContent>
+            </Card>
+          )}
+          {incomeSummary && incomeSummary.length > 0 && (
+            <Card>
+              <CardContent>
+                <CategoryPieChart data={incomeSummary} title="収入カテゴリー" />
+              </CardContent>
+            </Card>
+          )}
+        </aside>
       </div>
     </div>
   );

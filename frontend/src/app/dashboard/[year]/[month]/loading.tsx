@@ -2,16 +2,18 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function MonthDetailLoading() {
   return (
-    <div className="p-4 md:p-8 max-w-4xl mx-auto" aria-busy="true" aria-label="よみこみちゅう">
-      <div className="flex flex-col gap-3 mb-8 md:flex-row md:items-center md:justify-between">
-        <Skeleton className="h-8 w-48" />
-        <Skeleton className="h-10 w-40" />
+    <div className="mx-auto max-w-6xl space-y-6 p-4 md:p-8" aria-busy="true" aria-label="よみこみちゅう">
+      <div className="flex items-end justify-between">
+        <Skeleton className="h-20 w-64" />
+        <Skeleton className="h-11 w-40 rounded-full" />
       </div>
-      <Skeleton className="h-24 w-full mb-8 rounded-2xl" />
-      <Skeleton className="h-28 w-full mb-8 rounded-xl" />
-      <div className="grid md:grid-cols-2 gap-8">
-        <Skeleton className="h-56 w-full rounded-xl" />
-        <Skeleton className="h-56 w-full rounded-xl" />
+      <Skeleton className="h-20 w-full rounded-xl" />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="space-y-6">
+          <Skeleton className="h-48 rounded-xl" />
+          <Skeleton className="h-80 rounded-xl" />
+        </div>
+        <Skeleton className="h-64 rounded-xl" />
       </div>
     </div>
   );

@@ -20,45 +20,43 @@ type Props = {
 };
 
 export default function TemplateList({ templates, categories, onAdd, onDelete, onUpdate }: Props) {
-  const getCategoryName = (categoryId: number | null) => {
-    if (categoryId === null) return null;
-    return categories.find((c) => c.id === categoryId)?.name ?? null;
-  };
-
-  const getCategoryColor = (categoryId: number | null) => {
-    if (categoryId === null) return null;
-    return categories.find((c) => c.id === categoryId)?.color ?? null;
-  };
+  const findCategory = (categoryId: number | null) =>
+    categoryId === null ? undefined : categories.find((c) => c.id === categoryId);
 
   return (
-    <div className="space-y-3">
-      <div>
-        {templates.map((t) => (
-          <div key={t.id} className="flex items-center gap-2">
-            {getCategoryColor(t.category_id) && (
-              <span
-                className="w-3 h-3 rounded-full shrink-0"
-                style={{ backgroundColor: getCategoryColor(t.category_id) || undefined }}
-              />
-            )}
-            {getCategoryName(t.category_id) && (
-              <span className="text-xs text-muted-foreground shrink-0">
-                {getCategoryName(t.category_id)}
-              </span>
-            )}
-            <div className="flex-1">
-              <ItemRow
-                id={t.id}
-                name={t.name}
-                amount={t.amount}
-                onDelete={onDelete}
-                onUpdate={onUpdate}
-              />
-            </div>
-          </div>
-        ))}
+    <div className="space-y-4">
+      {templates.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-border px-4 py-4 text-center text-sm text-muted-foreground">
+          まだ固定費がありません
+        </p>
+      ) : (
+        <div>
+          {templates.map((t) => {
+            const category = findCategory(t.category_id);
+            return (
+              <div key={t.id} className="flex items-center gap-2">
+                {category && (
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">
+                    <span
+                      className="size-2 rounded-full"
+                      style={{ backgroundColor: category.color ?? undefined }}
+                      aria-hidden="true"
+                    />
+                    {category.name}
+                  </span>
+                )}
+                <div className="min-w-0 flex-1">
+                  <ItemRow id={t.id} name={t.name} amount={t.amount} onDelete={onDelete} onUpdate={onUpdate} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <div className="rounded-xl bg-muted/60 p-3">
+        <p className="mb-2 text-sm font-bold">固定費を追加</p>
+        <AddItemForm onAdd={onAdd} categories={categories} />
       </div>
-      <AddItemForm onAdd={onAdd} categories={categories} />
     </div>
   );
 }

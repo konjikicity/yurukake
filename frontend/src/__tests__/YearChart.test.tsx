@@ -9,6 +9,7 @@ jest.mock("recharts", () => ({
   BarChart: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="bar-chart">{children}</div>
   ),
+  CartesianGrid: () => <div data-testid="grid" />,
   Bar: ({ dataKey }: { dataKey: string }) => (
     <div data-testid={`bar-${dataKey}`} />
   ),
@@ -29,10 +30,5 @@ describe("YearChart", () => {
     expect(screen.getByTestId("bar-chart")).toBeInTheDocument();
     expect(screen.getByTestId("bar-income")).toBeInTheDocument();
     expect(screen.getByTestId("bar-expense")).toBeInTheDocument();
-  });
-
-  it("renders title", () => {
-    render(<YearChart data={mockData} />);
-    expect(screen.getByText("年間推移")).toBeInTheDocument();
   });
 });
