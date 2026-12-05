@@ -8,3 +8,6 @@ vendor/
 storage/
 bootstrap/cache/
 .next/
+
+design/screenshots/
+design/figma-make/
