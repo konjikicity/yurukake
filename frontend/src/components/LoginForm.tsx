@@ -6,7 +6,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { login } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
-import { LogIn, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import FormField from "@/components/FormField";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -39,11 +39,8 @@ export default function LoginForm() {
   };
 
   return (
-    <Card className="mx-auto w-full max-w-md shadow-sm">
-      <CardHeader className="pt-4 text-center">
-        <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-2xl bg-accent text-primary-text">
-          <LogIn className="size-6" aria-hidden="true" />
-        </div>
+    <Card className="mx-auto w-full max-w-md lg:mr-0">
+      <CardHeader className="px-6 pt-4">
         <CardTitle className="text-2xl font-bold">
           <h1>ログイン</h1>
         </CardTitle>
@@ -76,7 +73,7 @@ export default function LoginForm() {
             {loading ? "ログイン中..." : "ログイン"}
           </Button>
         </form>
-        <div className="mt-6 border-t pt-4 text-center text-sm text-muted-foreground">
+        <div className="mt-6 border-t pt-4 text-sm text-muted-foreground">
           アカウントをお持ちでない方は
           <Link href="/register" className="ml-1 inline-flex min-h-11 items-center font-bold text-primary-text hover:underline">
             新規登録

@@ -30,9 +30,9 @@ export default function Header() {
   const isAuthPage = pathname === "/login" || pathname === "/register";
 
   return (
-    <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border">
+    <header className="sticky top-0 z-50 bg-background">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-8">
-        <Link href="/" className="flex min-h-11 items-center gap-2 rounded-lg text-xl font-bold text-primary-text transition-opacity outline-none hover:opacity-80 focus-visible:ring-3 focus-visible:ring-ring/50">
+        <Link href="/" className="flex min-h-11 items-center gap-2 rounded-lg text-xl font-bold text-foreground transition-opacity outline-none hover:opacity-80 focus-visible:ring-3 focus-visible:ring-ring/50">
           <svg className="size-7" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
             <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
@@ -52,7 +52,7 @@ export default function Header() {
                     aria-current={active(pathname) ? "page" : undefined}
                     className={cn(
                       "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
-                      active(pathname) && "bg-card font-bold text-foreground shadow-sm"
+                      active(pathname) && "bg-card font-bold text-foreground"
                     )}
                   >
                     <Icon className="size-4" aria-hidden="true" />

@@ -17,7 +17,6 @@ import AccountBalanceSettings from "@/components/AccountBalanceSettings";
 import DataExportButton from "@/components/DataExportButton";
 import DataImportDialog from "@/components/DataImportDialog";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import SummaryBar from "@/components/SummaryBar";
 import { yen } from "@/lib/format";
 
@@ -39,15 +38,15 @@ type SectionProps = {
 
 function Section({ id, title, description, children }: SectionProps) {
   return (
-    <Card id={id} className="scroll-mt-24">
-      <CardHeader>
-        <CardTitle className="text-lg font-bold">
-          <h2>{title}</h2>
-        </CardTitle>
-        {description && <CardDescription>{description}</CardDescription>}
-      </CardHeader>
-      <CardContent>{children}</CardContent>
-    </Card>
+    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-20 space-y-4 px-4 py-6 md:px-6 md:py-8">
+      <div className="space-y-1">
+        <h2 id={`${id}-heading`} className="text-xl font-bold">
+          {title}
+        </h2>
+        {description && <p className="text-sm text-muted-foreground">{description}</p>}
+      </div>
+      {children}
+    </section>
   );
 }
 
@@ -120,8 +119,8 @@ export default function MyPage() {
     });
 
   return (
-    <div className="mx-auto max-w-5xl p-4 md:p-8">
-      <h1 className="mb-6 text-2xl font-bold">マイページ</h1>
+    <div className="mx-auto max-w-6xl p-4 md:p-8">
+      <h1 className="mb-6 text-3xl font-bold md:text-4xl">マイページ</h1>
       <div className="grid gap-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:items-start">
         <nav aria-label="マイページの項目" className="-mx-4 overflow-x-auto px-4 lg:sticky lg:top-24 lg:mx-0 lg:px-0">
           <ul className="flex gap-2 lg:flex-col lg:gap-1">
@@ -129,7 +128,7 @@ export default function MyPage() {
               <li key={id}>
                 <a
                   href={`#${id}`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm whitespace-nowrap text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 lg:flex lg:rounded-lg lg:border-0 lg:bg-transparent lg:px-3 lg:hover:bg-muted"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-card px-4 text-sm whitespace-nowrap text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 lg:flex lg:rounded-lg lg:bg-transparent lg:px-3 lg:hover:bg-muted"
                 >
                   <Icon className="size-4" aria-hidden="true" />
                   {label}
@@ -139,11 +138,11 @@ export default function MyPage() {
           </ul>
         </nav>
 
-        <div className="space-y-6">
+        <div className="min-w-0 divide-y divide-border rounded-xl bg-card">
           <Section id="account" title="アカウント">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex min-w-0 items-center gap-4">
-                <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary/15 text-2xl font-bold text-primary-text">
+                <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-muted text-2xl font-bold">
                   {user?.name?.charAt(0) ?? "?"}
                 </div>
                 <div className="min-w-0">
@@ -223,7 +222,7 @@ export default function MyPage() {
 
           <Section id="summary" title={`${currentYear}年のまとめ`}>
             <div className="space-y-3">
-              <SummaryBar income={totalIncome} expense={totalExpense} className="ring-0 bg-muted/60" />
+              <SummaryBar income={totalIncome} expense={totalExpense} />
               <p className="text-sm text-muted-foreground">
                 月平均支出 <span className="font-bold text-foreground tabular-nums">{yen(avgExpense)}</span>
               </p>

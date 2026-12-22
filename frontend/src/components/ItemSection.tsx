@@ -50,7 +50,7 @@ export default function ItemSection({
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-2">
         <div className="flex items-baseline gap-3">
-          <h2 className={cn("text-xl font-bold", colors.title)}>{title}</h2>
+          <h2 className={cn("text-2xl font-bold", colors.title)}>{title}</h2>
           <span className="text-sm font-medium text-muted-foreground tabular-nums">{yen(total)}</span>
         </div>
         <Button
@@ -75,15 +75,15 @@ export default function ItemSection({
           </p>
         )}
         {groups.map((group) => (
-          <div key={group.categoryId ?? "uncategorized"}>
-            <div className="mb-1 flex items-center gap-2">
+          <div key={group.categoryId ?? "uncategorized"} className="border-t border-border pt-3">
+            <div className="flex items-center gap-2">
               <span
                 className={cn("size-2.5 shrink-0 rounded-full", group.categoryColor ? "" : colors.dot)}
                 style={group.categoryColor ? { backgroundColor: group.categoryColor } : undefined}
                 aria-hidden="true"
               />
               <span className="text-sm font-bold">{group.categoryName}</span>
-              <span className="text-xs text-muted-foreground tabular-nums">
+              <span className="ml-auto pr-21 text-sm md:pr-17 text-muted-foreground tabular-nums">
                 ({yen(group.items.reduce((s, i) => s + i.amount, 0))})
               </span>
             </div>

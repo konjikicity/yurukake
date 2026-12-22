@@ -1,16 +1,11 @@
-import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function MonthCardSkeleton() {
   return (
-    <Card size="sm">
-      <CardContent className="space-y-2">
-        <Skeleton className="h-5 w-10" />
-        <Skeleton className="h-7 w-28" />
-        <Skeleton className="h-1.5 w-full" />
-        <Skeleton className="h-1.5 w-2/3" />
-        <Skeleton className="h-8 w-full" />
-      </CardContent>
-    </Card>
+    <div className="flex min-h-14 items-center gap-6 px-4 py-3 md:px-6">
+      <Skeleton className="h-5 w-10" />
+      <Skeleton className="h-6 w-28" />
+      <Skeleton className="hidden h-5 flex-1 md:block" />
+    </div>
   );
 }

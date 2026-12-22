@@ -15,15 +15,15 @@ export default function ErrorPage({ error, reset }: Props) {
   }, [error]);
 
   return (
-    <div className="flex flex-col items-center justify-center gap-4 px-4 py-32 text-center">
-      <h1 className="text-xl font-bold">うまく読み込めませんでした</h1>
+    <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-24 md:px-8 md:py-32">
+      <h1 className="text-3xl font-bold">うまく読み込めませんでした</h1>
       <p className="text-sm text-muted-foreground">
         少し時間をおいて、もう一度ためしてみてください。
       </p>
-      <div className="mt-2 flex flex-wrap justify-center gap-3">
-        <Button onClick={reset}>もう一度ためす</Button>
+      <div className="mt-2 flex flex-wrap gap-3">
+        <Button onClick={reset} className="h-11 rounded-full px-6">もう一度ためす</Button>
         <Link href="/dashboard">
-          <Button variant="outline">ダッシュボードへ</Button>
+          <Button variant="outline" className="h-11 rounded-full px-6">ダッシュボードへ</Button>
         </Link>
       </div>
     </div>

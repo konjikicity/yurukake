@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronDown, ChevronRight } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ChevronDown } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { yen } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -20,57 +19,47 @@ export default function CurrentMonthCard({ year, month, income, expense, balance
   const [open, setOpen] = useState(false);
 
   return (
-    <Card className="h-full bg-linear-to-br from-accent to-card to-60% ring-primary/50">
-      <CardHeader className="flex flex-row items-center justify-between gap-2">
-        <CardTitle className="flex items-center gap-2 text-base font-bold text-primary-text">
-          <span className="size-2 rounded-full bg-primary" aria-hidden="true" />
-          {month}月（今月）
-        </CardTitle>
+    <section aria-labelledby="current-month-heading">
+      <h2 id="current-month-heading" className="text-base text-muted-foreground">
+        {month}月の収支
+      </h2>
+      <p
+        className={cn(
+          "text-5xl leading-tight font-bold tracking-tight tabular-nums md:text-7xl",
+          balance < 0 && "text-expense-text"
+        )}
+      >
+        {yen(balance)}
+      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
         <Link
           href={`/dashboard/${year}/${month}`}
-          className={cn(buttonVariants({ variant: "outline", size: "lg" }), "min-h-11 rounded-full pr-2 pl-4 md:min-h-9")}
+          className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-full px-6 text-base font-bold")}
         >
-          くわしく
-          <ChevronRight className="size-4" />
+          {month}月を記録する
         </Link>
-      </CardHeader>
-      <CardContent className="flex flex-1 flex-col gap-4">
-        <div>
-          <p className="text-sm text-muted-foreground">今月の収支</p>
-          <p
-            className={cn(
-              "text-4xl font-bold tracking-tight tabular-nums md:text-5xl",
-              balance < 0 ? "text-expense-text" : "text-primary-text"
-            )}
-          >
-            {yen(balance)}
-          </p>
-        </div>
-
-        <div className="mt-auto border-t pt-2">
-          <button
-            type="button"
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-            className="flex min-h-11 w-full items-center justify-between rounded-lg text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            {open ? "内訳をとじる" : "内訳を見る"}
-            <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} />
-          </button>
-          {open && (
-            <dl className="grid grid-cols-2 gap-3 pb-1 text-sm">
-              <div className="rounded-xl bg-income/15 px-3 py-2">
-                <dt className="text-xs text-muted-foreground">収入</dt>
-                <dd className="font-bold text-income-text tabular-nums">{yen(income)}</dd>
-              </div>
-              <div className="rounded-xl bg-expense/15 px-3 py-2">
-                <dt className="text-xs text-muted-foreground">支出</dt>
-                <dd className="font-bold text-expense-text tabular-nums">{yen(expense)}</dd>
-              </div>
-            </dl>
-          )}
-        </div>
-      </CardContent>
-    </Card>
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className="flex min-h-11 items-center gap-1 rounded-lg px-2 text-sm text-primary-text outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring"
+        >
+          {open ? "内訳をとじる" : "内訳を見る"}
+          <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} aria-hidden="true" />
+        </button>
+      </div>
+      {open && (
+        <dl className="mt-3 flex gap-8">
+          <div>
+            <dt className="text-sm text-muted-foreground">収入</dt>
+            <dd className="text-xl font-bold text-income-text tabular-nums">{yen(income)}</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted-foreground">支出</dt>
+            <dd className="text-xl font-bold text-expense-text tabular-nums">{yen(expense)}</dd>
+          </div>
+        </dl>
+      )}
+    </section>
   );
 }

@@ -50,7 +50,7 @@ export default function ItemRow({ id, name, amount, onDelete, onUpdate }: Props)
   }
 
   return (
-    <div className="group/row -mx-2 flex items-center justify-between gap-2 rounded-lg px-2 transition-colors hover:bg-muted/60">
+    <div className="-mr-2 flex items-center justify-between gap-2 rounded-lg text-base">
       <span className="min-w-0 truncate">{name}</span>
       <div className="flex shrink-0 items-center">
         <span

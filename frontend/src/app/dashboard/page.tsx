@@ -8,12 +8,12 @@ import CategoryYearChart from "@/components/CategoryYearChart";
 import YearSelector from "@/components/YearSelector";
 import CurrentMonthCard from "@/components/CurrentMonthCard";
 import MonthCard from "@/components/MonthCard";
+import YearLine from "@/components/YearLine";
 import YearChart from "@/components/YearChart";
 import AccountBalanceCard from "@/components/AccountBalanceCard";
 import SummaryBar from "@/components/SummaryBar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { splitMonths } from "@/lib/calendar";
-import { cn } from "@/lib/utils";
 import DashboardLoading from "./loading";
 
 export default function DashboardPage() {
@@ -33,32 +33,31 @@ export default function DashboardPage() {
   const yearExpense = (summary ?? []).reduce((sum, s) => sum + s.expense, 0);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 md:space-y-8 md:p-8">
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <p className="text-sm text-muted-foreground">{year}年の家計</p>
-          <h1 className="text-2xl font-bold text-foreground">ダッシュボード</h1>
-        </div>
+    <div className="mx-auto max-w-6xl space-y-10 p-4 md:space-y-14 md:p-8">
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="text-xl font-bold">{year}年の家計</h1>
         <YearSelector year={year} onChange={setYear} />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         {currentMonthData && (
-          <div className="lg:col-span-2">
-            <CurrentMonthCard
-              year={year}
-              month={currentMonthData.month}
-              income={currentMonthData.income}
-              expense={currentMonthData.expense}
-              balance={currentMonthData.balance}
-            />
-          </div>
+          <CurrentMonthCard
+            year={year}
+            month={currentMonthData.month}
+            income={currentMonthData.income}
+            expense={currentMonthData.expense}
+            balance={currentMonthData.balance}
+          />
         )}
-        <AccountBalanceCard className={cn("h-full", !currentMonthData && "lg:col-span-3")} />
+        <AccountBalanceCard className="md:max-w-xs" />
       </div>
 
+      <section aria-label={`${year}年の月ごとの収支`} className="-mx-4 md:mx-0">
+        <YearLine key={year} year={year} data={summary ?? []} today={today} />
+      </section>
+
       <section aria-labelledby="year-total-heading" className="space-y-3">
-        <h2 id="year-total-heading" className="text-lg font-bold">
+        <h2 id="year-total-heading" className="text-xl font-bold">
           {year}年の合計
         </h2>
         <SummaryBar income={yearIncome} expense={yearExpense} />
@@ -67,7 +66,7 @@ export default function DashboardPage() {
       <Card>
         <Tabs defaultValue="balance" className="gap-4">
           <CardHeader className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="text-lg font-bold">
+            <CardTitle className="text-xl font-bold">
               <h2>年間推移</h2>
             </CardTitle>
             <TabsList>
@@ -89,26 +88,27 @@ export default function DashboardPage() {
       </Card>
 
       <section aria-labelledby="months-heading" className="space-y-3">
-        <h2 id="months-heading" className="text-lg font-bold">
+        <h2 id="months-heading" className="text-xl font-bold">
           月ごとの記録
         </h2>
         {otherMonths.length > 0 ? (
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+          <ul className="divide-y divide-border overflow-hidden rounded-xl bg-card">
             {otherMonths.map((s) => (
-              <MonthCard
-                key={s.month}
-                year={year}
-                month={s.month}
-                income={s.income}
-                expense={s.expense}
-                balance={s.balance}
-                prevIncome={s.prev_income}
-                prevExpense={s.prev_expense}
-              />
+              <li key={s.month}>
+                <MonthCard
+                  year={year}
+                  month={s.month}
+                  income={s.income}
+                  expense={s.expense}
+                  balance={s.balance}
+                  prevIncome={s.prev_income}
+                  prevExpense={s.prev_expense}
+                />
+              </li>
             ))}
-          </div>
+          </ul>
         ) : (
-          <p className="rounded-xl bg-muted/60 px-4 py-6 text-center text-sm text-muted-foreground">
+          <p className="text-muted-foreground">
             {currentMonthData ? "今年はまだ今月だけです。" : "この年はまだはじまっていません。"}
           </p>
         )}

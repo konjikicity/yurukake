@@ -39,7 +39,7 @@ export default function MonthDetailPage({ params }: Props) {
     });
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 md:p-8">
+    <div className="mx-auto max-w-6xl space-y-8 p-4 md:p-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <Link
@@ -54,15 +54,14 @@ export default function MonthDetailPage({ params }: Props) {
         <ApplyTemplatesButton onApply={handleApplyTemplates} />
       </div>
 
-      <SummaryBar income={totalIncome} expense={totalExpense} />
+      <SummaryBar income={totalIncome} expense={totalExpense} lead />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
         <div className="space-y-6">
           <IncomeSection year={year} month={month} />
           <ExpenseSection year={year} month={month} />
         </div>
-        <aside className="space-y-6">
-          <AccountBalanceCard />
+        <aside className="space-y-8">
           {expenseSummary && expenseSummary.length > 0 && (
             <Card>
               <CardContent>
@@ -70,13 +69,14 @@ export default function MonthDetailPage({ params }: Props) {
               </CardContent>
             </Card>
           )}
-          {incomeSummary && incomeSummary.length > 0 && (
+          {incomeSummary && incomeSummary.length > 1 && (
             <Card>
               <CardContent>
                 <CategoryPieChart data={incomeSummary} title="収入カテゴリー" />
               </CardContent>
             </Card>
           )}
+          <AccountBalanceCard />
         </aside>
       </div>
     </div>

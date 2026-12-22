@@ -8,7 +8,7 @@ type Props = {
 };
 
 const ARROW =
-  "inline-flex size-11 items-center justify-center rounded-full border border-border bg-card text-primary-text outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50";
+  "inline-flex size-11 items-center justify-center rounded-full bg-card text-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50";
 
 export default function MonthNav({ year, month }: Props) {
   const prev = adjacentMonth(year, month, -1);
