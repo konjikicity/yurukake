@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import GuestStartButton from "@/components/GuestStartButton";
+import { RecordScene, StartScene, YearScene } from "@/components/StepScenes";
 import YearLine from "@/components/YearLine";
 import { SAMPLE_MONTHS, SAMPLE_TODAY, SAMPLE_YEAR } from "@/lib/year-line-sample";
 import { cn } from "@/lib/utils";
@@ -13,9 +14,9 @@ const SECONDARY_CTA =
   "inline-flex h-13 items-center rounded-lg text-base text-primary-text underline underline-offset-4 outline-none hover:no-underline disabled:opacity-60 focus-visible:ring-3 focus-visible:ring-ring";
 
 const STEPS = [
-  { title: "アカウント登録", text: "メールアドレスとパスワードだけで、すぐにはじめられます。" },
-  { title: "収入と支出を記録", text: "金額を入れるだけ。家賃などの固定費は、まとめて登録できます。" },
-  { title: "年間の流れを確認", text: "12か月の収支が1本のひもに並びます。長い札ほど、金額の大きい月です。" },
+  { title: "アカウント登録", text: "メールアドレスとパスワードだけで、すぐにはじめられます。", Scene: StartScene },
+  { title: "収入と支出を記録", text: "金額を入れるだけ。家賃などの固定費は、まとめて登録できます。", Scene: RecordScene },
+  { title: "年間の流れを確認", text: "12か月の収支が1本のひもに並びます。緑はお金が残った月、ピンクは支出が多かった月です。", Scene: YearScene },
 ];
 
 export default function TopPage() {
@@ -28,7 +29,7 @@ export default function TopPage() {
   return (
     <div>
       <section className="overflow-hidden pt-10 md:pt-16">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 md:px-8 lg:grid-cols-[1fr_22rem] lg:items-end">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 md:px-8 lg:grid-cols-[1fr_25rem] lg:items-end">
           <h1 className="text-5xl leading-[1.2] font-bold sm:text-6xl md:text-8xl">
             家計管理を、
             <br />
@@ -66,9 +67,6 @@ export default function TopPage() {
           sample
           className="mt-12 md:mt-16"
         />
-        <p className="mx-auto max-w-6xl px-4 text-sm text-muted-foreground md:px-8">
-          見本。緑はお金が残った月、ピンクは支出が多かった月です。
-        </p>
       </section>
 
       <section className="mx-auto grid max-w-6xl gap-4 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-2 lg:gap-16">
@@ -85,15 +83,20 @@ export default function TopPage() {
       <section className="bg-card">
         <div className="mx-auto max-w-6xl px-4 py-16 md:px-8 md:py-24">
           <h2 className="text-3xl font-bold md:text-4xl">つかいかた</h2>
-          <ol className="mt-10 grid gap-10 md:grid-cols-3">
-            {STEPS.map(({ title, text }, i) => (
-              <li key={title} className="flex gap-4 md:block">
-                <span className="w-8 shrink-0 text-4xl leading-none font-bold tabular-nums md:text-5xl" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <div className="md:mt-5">
-                  <h3 className="text-xl font-bold">{title}</h3>
-                  <p className="mt-2 max-w-xs leading-relaxed text-muted-foreground">{text}</p>
+          <ol className="mt-10 grid gap-12 md:grid-cols-3 md:gap-0">
+            {STEPS.map(({ title, text, Scene }, i) => (
+              <li key={title} className="group">
+                <div className="overflow-hidden rounded-xl bg-background md:rounded-none md:group-first:rounded-l-xl md:group-last:rounded-r-xl">
+                  <Scene />
+                </div>
+                <div className="mt-5 flex gap-3 md:pr-8">
+                  <span className="text-3xl leading-none font-bold tabular-nums" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-xl leading-8 font-bold">{title}</h3>
+                    <p className="mt-1 leading-relaxed text-muted-foreground">{text}</p>
+                  </div>
                 </div>
               </li>
             ))}
