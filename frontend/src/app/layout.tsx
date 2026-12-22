@@ -16,9 +16,24 @@ const zenMaru = Zen_Maru_Gothic({
   variable: "--font-sans",
 });
 
+const TITLE = "ゆるかけ | シンプルでゆるい家計簿";
+const DESCRIPTION = "むずかしいことは抜きにして、収入と支出だけを記録する家計簿です。";
+
 export const metadata: Metadata = {
-  title: "ゆるかけ",
-  description: "ゆるい家計簿",
+  metadataBase: new URL("https://yurukake-seven.vercel.app"),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "ja_JP",
+    siteName: "ゆるかけ",
+    url: "./",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export const viewport: Viewport = {
