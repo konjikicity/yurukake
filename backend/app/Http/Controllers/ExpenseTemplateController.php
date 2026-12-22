@@ -20,7 +20,7 @@ class ExpenseTemplateController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'amount' => 'required|integer|min:0',
-            'category_id' => 'nullable|integer|exists:categories,id',
+            'category_id' => $this->ownCategoryRules($request),
         ]);
 
         $template = $request->user()->expenseTemplates()->create($validated);
@@ -37,7 +37,7 @@ class ExpenseTemplateController extends Controller
         $validated = $request->validate([
             'name' => 'sometimes|required|string|max:255',
             'amount' => 'sometimes|required|integer|min:0',
-            'category_id' => 'nullable|integer|exists:categories,id',
+            'category_id' => $this->ownCategoryRules($request),
         ]);
 
         $expenseTemplate->update($validated);

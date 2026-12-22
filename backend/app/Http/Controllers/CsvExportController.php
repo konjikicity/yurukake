@@ -31,7 +31,7 @@ class CsvExportController extends Controller
                 $relation = $current === 'income' ? 'incomeItems' : 'expenseItems';
 
                 $user->{$relation}()
-                    ->with('category')
+                    ->with(['category' => fn ($query) => $query->where('user_id', $user->id)])
                     ->where('year', $year)
                     ->orderBy('month')
                     ->orderBy('id')

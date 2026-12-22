@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\Category;
 use App\Models\User;
 
 class CategoryYearlySummaryService
@@ -24,7 +23,7 @@ class CategoryYearlySummaryService
             return ['series' => [], 'data' => $this->emptyMonths([])];
         }
 
-        $categories = Category::whereIn('id', $rows->pluck('category_id')->filter()->unique())
+        $categories = $user->categories()->whereIn('id', $rows->pluck('category_id')->filter()->unique())
             ->get()
             ->keyBy('id');
 

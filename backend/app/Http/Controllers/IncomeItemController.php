@@ -25,7 +25,7 @@ class IncomeItemController extends Controller
             'month' => 'required|integer|between:1,12',
             'name' => 'required|string|max:255',
             'amount' => 'required|integer|min:0',
-            'category_id' => 'nullable|integer|exists:categories,id',
+            'category_id' => $this->ownCategoryRules($request),
         ]);
 
         $item = $request->user()->incomeItems()->create($validated);
@@ -42,7 +42,7 @@ class IncomeItemController extends Controller
         $validated = $request->validate([
             'name' => 'sometimes|required|string|max:255',
             'amount' => 'sometimes|required|integer|min:0',
-            'category_id' => 'nullable|integer|exists:categories,id',
+            'category_id' => $this->ownCategoryRules($request),
         ]);
 
         $incomeItem->update($validated);

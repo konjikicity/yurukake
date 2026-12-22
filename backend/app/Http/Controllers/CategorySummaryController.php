@@ -23,7 +23,7 @@ class CategorySummaryController extends Controller
             ->get();
 
         $categoryIds = $items->pluck('category_id')->filter()->all();
-        $categories = \App\Models\Category::whereIn('id', $categoryIds)
+        $categories = $request->user()->categories()->whereIn('id', $categoryIds)
             ->get()
             ->keyBy('id');
 
