@@ -80,12 +80,10 @@ export default function YearLine({ year, data, today = new Date(), sample, compa
           vectorEffect="non-scaling-stroke"
         />
       </svg>
-      {sample && (
-        <RopeCat
-          className={cn("absolute w-18", !compact && "md:w-28")}
-          style={{ left: `${CAT_POSITION * 100}%`, top: `calc(0.75rem + var(--sag) * ${sagAt(CAT_POSITION)})` }}
-        />
-      )}
+      <RopeCat
+        className={cn("absolute w-18", !compact && "md:w-28")}
+        style={{ left: `${CAT_POSITION * 100}%`, top: `calc(0.75rem + var(--sag) * ${sagAt(CAT_POSITION)})` }}
+      />
       <ol className="absolute inset-0" aria-hidden={sample || undefined}>
         {pegs.map((peg) => {
           const linked = !sample && (peg.recorded || !peg.future);
