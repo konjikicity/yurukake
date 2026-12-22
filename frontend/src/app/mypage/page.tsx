@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { mutate as globalMutate } from "swr";
 import { CalendarClock, ChartColumn, Database, Landmark, LogOut, Tags, Upload, UserRound } from "lucide-react";
@@ -30,6 +30,17 @@ const SECTIONS = [
   { id: "summary", label: "今年のまとめ", icon: ChartColumn },
 ];
 
+const scrollToSection = (event: React.MouseEvent, id: string) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const section = document.getElementById(id);
+  if (!section) return;
+  event.preventDefault();
+  if (window.location.hash !== `#${id}`) window.history.pushState(null, "", `#${id}`);
+  section.focus({ preventScroll: true });
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  section.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+};
+
 type SectionProps = {
   id: string;
   title: string;
@@ -39,7 +50,7 @@ type SectionProps = {
 
 function Section({ id, title, description, children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-20 space-y-4 px-4 py-6 md:px-6 md:py-8">
+    <section id={id} tabIndex={-1} aria-labelledby={`${id}-heading`} className="scroll-mt-20 outline-none space-y-4 px-4 py-6 md:px-6 md:py-8">
       <div className="space-y-1">
         <h2 id={`${id}-heading`} className="text-xl font-bold">
           {title}
@@ -66,6 +77,10 @@ export default function MyPage() {
   const totalExpense = summary?.reduce((s, m) => s + m.expense, 0) ?? 0;
   const monthsWithData = summary?.filter((m) => m.income > 0 || m.expense > 0).length ?? 0;
   const avgExpense = monthsWithData > 0 ? Math.round(totalExpense / monthsWithData) : 0;
+
+  useEffect(() => {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start" });
+  }, []);
 
   const mutateCategories = () => {
     mutateIncCat();
@@ -130,6 +145,7 @@ export default function MyPage() {
               <li key={id}>
                 <a
                   href={`#${id}`}
+                  onClick={(event) => scrollToSection(event, id)}
                   className="inline-flex min-h-11 items-center gap-2 rounded-full bg-card px-4 text-sm whitespace-nowrap text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 lg:flex lg:rounded-lg lg:bg-transparent lg:px-3 lg:hover:bg-muted"
                 >
                   <Icon className="size-4" aria-hidden="true" />
