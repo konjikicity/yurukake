@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 
 class GuestService
 {
-    private const LIFETIME_DAYS = 7;
+    private const LIFETIME_DAYS = 1;
 
     private const PRUNE_LIMIT = 50;
 

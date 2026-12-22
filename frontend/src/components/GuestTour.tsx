@@ -20,7 +20,7 @@ function buildSteps(today: Date): Step[] {
       target: "year-line",
       path: "/dashboard",
       title: "1年の収支が、ひもに並びます",
-      text: "札が長いほど金額の大きい月です。緑はお金が残った月、ピンクは支出が多かった月。いまは見本の記録が入っています。",
+      text: "札が長いほど金額の大きい月です。緑はお金が残った月、ピンクは支出が多かった月です。",
     },
     {
       target: "record-month",
@@ -44,7 +44,7 @@ function buildSteps(today: Date): Step[] {
       target: "guest-bar",
       path: monthPath,
       title: "自由に試してください",
-      text: "ゲストの記録は7日で消えます。会員登録すると、見本のない新しい家計簿から始まります。",
+      text: "気に入ったら、ここから会員登録できます。登録すると、新しい家計簿から始まります。",
     },
   ];
 }

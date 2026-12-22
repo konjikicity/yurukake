@@ -149,7 +149,7 @@ export default function MyPage() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-lg font-bold text-foreground">{user?.name ?? "---"}</p>
-                  <p className="text-sm break-all text-muted-foreground">{user?.is_guest ? "お試し中のため、記録は7日で消えます" : (user?.email ?? "---")}</p>
+                  <p className="text-sm break-all text-muted-foreground">{user?.is_guest ? "お試し中" : (user?.email ?? "---")}</p>
                 </div>
               </div>
               <Button variant="outline" className="h-11 rounded-full px-5" onClick={() => (user?.is_guest ? setLeaveOpen(true) : handleLogout())}>
