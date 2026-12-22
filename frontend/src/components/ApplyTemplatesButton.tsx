@@ -11,6 +11,7 @@ export default function ApplyTemplatesButton({ onApply }: Props) {
   return (
     <Button
       onClick={onApply}
+      data-tour="apply-templates"
       variant="outline"
       className="h-11 rounded-full border-expense px-4 font-bold text-expense-text hover:bg-expense hover:text-expense-foreground"
     >

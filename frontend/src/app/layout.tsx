@@ -5,6 +5,8 @@ import Providers from "./providers";
 import { Toaster } from "@/components/ui/sonner";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import GuestBar from "@/components/GuestBar";
+import GuestTour from "@/components/GuestTour";
 
 const zenMaru = Zen_Maru_Gothic({
   weight: ["400", "500", "700"],
@@ -38,8 +40,10 @@ export default function RootLayout({
       <body className={`${zenMaru.variable} font-sans antialiased bg-background text-foreground`}>
         <Providers>
           <Header />
+          <GuestBar />
           <main className="min-h-screen">{children}</main>
           <Footer />
+          <GuestTour />
           <Toaster />
         </Providers>
       </body>

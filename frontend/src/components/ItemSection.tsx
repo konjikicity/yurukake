@@ -58,6 +58,7 @@ export default function ItemSection({
           variant={showForm ? "outline" : "default"}
           onClick={() => setShowForm(!showForm)}
           aria-expanded={showForm}
+          data-tour={`add-${accent}`}
         >
           {showForm ? <X className="size-4" aria-hidden="true" /> : <Plus className="size-4" aria-hidden="true" />}
           {showForm ? "とじる" : "追加"}

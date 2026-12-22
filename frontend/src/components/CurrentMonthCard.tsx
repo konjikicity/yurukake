@@ -34,6 +34,7 @@ export default function CurrentMonthCard({ year, month, income, expense, balance
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
         <Link
           href={`/dashboard/${year}/${month}`}
+          data-tour="record-month"
           className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-full px-6 text-base font-bold")}
         >
           {month}月を記録する

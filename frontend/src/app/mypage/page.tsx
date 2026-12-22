@@ -17,6 +17,7 @@ import AccountBalanceSettings from "@/components/AccountBalanceSettings";
 import DataExportButton from "@/components/DataExportButton";
 import DataImportDialog from "@/components/DataImportDialog";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import SummaryBar from "@/components/SummaryBar";
 import { yen } from "@/lib/format";
 
@@ -53,6 +54,7 @@ function Section({ id, title, description, children }: SectionProps) {
 export default function MyPage() {
   const router = useRouter();
   const [importOpen, setImportOpen] = useState(false);
+  const [leaveOpen, setLeaveOpen] = useState(false);
   const { data: user } = useUser();
   const { data: templates, mutate } = useExpenseTemplates();
   const { data: incomeCategories, mutate: mutateIncCat } = useCategories("income");
@@ -147,12 +149,12 @@ export default function MyPage() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-lg font-bold text-foreground">{user?.name ?? "---"}</p>
-                  <p className="text-sm break-all text-muted-foreground">{user?.email ?? "---"}</p>
+                  <p className="text-sm break-all text-muted-foreground">{user?.is_guest ? "お試し中のため、記録は7日で消えます" : (user?.email ?? "---")}</p>
                 </div>
               </div>
-              <Button variant="outline" className="h-11 rounded-full px-5" onClick={handleLogout}>
+              <Button variant="outline" className="h-11 rounded-full px-5" onClick={() => (user?.is_guest ? setLeaveOpen(true) : handleLogout())}>
                 <LogOut className="size-4" aria-hidden="true" />
-                ログアウト
+                {user?.is_guest ? "ゲスト利用を終える" : "ログアウト"}
               </Button>
             </div>
           </Section>
@@ -230,6 +232,23 @@ export default function MyPage() {
           </Section>
         </div>
       </div>
+
+      <Dialog open={leaveOpen} onOpenChange={setLeaveOpen}>
+        <DialogContent showCloseButton={false}>
+          <DialogHeader>
+            <DialogTitle className="text-lg font-bold">ゲスト利用を終えますか？</DialogTitle>
+            <DialogDescription>ゲストで入れた記録はすべて消え、元に戻せません。</DialogDescription>
+          </DialogHeader>
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" className="h-11 rounded-full px-5" onClick={() => setLeaveOpen(false)}>
+              続ける
+            </Button>
+            <Button variant="destructive" className="h-11 rounded-full px-5 font-bold" onClick={handleLogout}>
+              記録を消して終える
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <DataImportDialog
         open={importOpen}

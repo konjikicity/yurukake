@@ -4,12 +4,13 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\GuestService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class RegisterController extends Controller
 {
-    public function __invoke(Request $request): JsonResponse
+    public function __invoke(Request $request, GuestService $guests): JsonResponse
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
@@ -19,6 +20,7 @@ class RegisterController extends Controller
 
         $user = User::create($validated);
         $token = $user->createToken('auth')->plainTextToken;
+        $guests->discard($request->user('sanctum'));
 
         return response()->json([
             'token' => $token,

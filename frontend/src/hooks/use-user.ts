@@ -1,6 +1,8 @@
 import useSWR from "swr";
 import type { User } from "@/lib/auth";
+import { useStorage } from "@/lib/storage";
 
 export function useUser() {
-  return useSWR<User>("/api/user");
+  const token = useStorage("token");
+  return useSWR<User>(token ? "/api/user" : null);
 }

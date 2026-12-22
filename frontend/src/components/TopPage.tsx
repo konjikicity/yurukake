@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
+import GuestStartButton from "@/components/GuestStartButton";
 import YearLine from "@/components/YearLine";
 import { SAMPLE_MONTHS, SAMPLE_TODAY, SAMPLE_YEAR } from "@/lib/year-line-sample";
 import { cn } from "@/lib/utils";
 
 const PRIMARY_CTA = cn(buttonVariants({ size: "lg" }), "h-13 rounded-full px-8 text-base font-bold");
 const SECONDARY_CTA =
-  "inline-flex h-13 items-center rounded-full px-4 text-base text-primary-text underline underline-offset-4 outline-none hover:no-underline focus-visible:ring-3 focus-visible:ring-ring";
+  "inline-flex h-13 items-center rounded-lg text-base text-primary-text underline underline-offset-4 outline-none hover:no-underline disabled:opacity-60 focus-visible:ring-3 focus-visible:ring-ring";
 
 const STEPS = [
   { title: "アカウント登録", text: "メールアドレスとパスワードだけで、すぐにはじめられます。" },
@@ -39,7 +40,7 @@ export default function TopPage() {
             <p className="max-w-sm text-lg leading-relaxed">
               むずかしいことは抜きにして、収入と支出だけを記録する家計簿です。
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-2">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1">
               {loggedIn ? (
                 <Link href="/dashboard" className={PRIMARY_CTA}>
                   ダッシュボードへ
@@ -49,6 +50,7 @@ export default function TopPage() {
                   <Link href="/register" className={PRIMARY_CTA}>
                     無料ではじめる
                   </Link>
+                  <GuestStartButton className={SECONDARY_CTA} />
                   <Link href="/login" className={SECONDARY_CTA}>
                     ログイン
                   </Link>

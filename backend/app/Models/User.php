@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -34,6 +35,10 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    protected $appends = [
+        'is_guest',
+    ];
+
     /**
      * Get the attributes that should be cast.
      *
@@ -44,7 +49,13 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'guest_expires_at' => 'datetime',
         ];
+    }
+
+    protected function isGuest(): Attribute
+    {
+        return Attribute::get(fn () => $this->guest_expires_at !== null);
     }
 
     public function incomeItems(): HasMany

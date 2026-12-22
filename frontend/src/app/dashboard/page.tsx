@@ -52,7 +52,7 @@ export default function DashboardPage() {
         <AccountBalanceCard className="md:max-w-xs" />
       </div>
 
-      <section aria-label={`${year}年の月ごとの収支`} className="-mx-4 md:mx-0">
+      <section aria-label={`${year}年の月ごとの収支`} data-tour="year-line" className="-mx-4 md:mx-0">
         <YearLine key={year} year={year} data={summary ?? []} today={today} />
       </section>
 

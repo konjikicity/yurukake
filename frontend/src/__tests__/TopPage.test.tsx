@@ -7,6 +7,10 @@ jest.mock("next/link", () => {
   );
 });
 
+jest.mock("next/navigation", () => ({
+  useRouter: () => ({ push: jest.fn() }),
+}));
+
 describe("TopPage", () => {
   it("renders hero section", () => {
     render(<TopPage />);
@@ -27,5 +31,10 @@ describe("TopPage", () => {
     render(<TopPage />);
     const cta = screen.getAllByRole("link", { name: /はじめる/ });
     expect(cta.length).toBeGreaterThan(0);
+  });
+
+  it("lets visitors try the app without registering", () => {
+    render(<TopPage />);
+    expect(screen.getByRole("button", { name: "ゲストで試す" })).toBeInTheDocument();
   });
 });
