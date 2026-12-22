@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Plus, X } from "lucide-react";
+import { SittingCat, SleepingCat } from "@/components/Cat";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -12,8 +13,8 @@ import ItemRow from "./ItemRow";
 import AddItemForm from "./AddItemForm";
 
 const ACCENT = {
-  income: { title: "text-income-text", dot: "bg-income", button: "bg-income text-income-foreground hover:bg-income/85" },
-  expense: { title: "text-expense-text", dot: "bg-expense", button: "bg-expense text-expense-foreground hover:bg-expense/85" },
+  income: { title: "text-income-text", dot: "bg-income", button: "bg-income text-income-foreground hover:bg-income/85", Cat: SittingCat, catSize: "w-12" },
+  expense: { title: "text-expense-text", dot: "bg-expense", button: "bg-expense text-expense-foreground hover:bg-expense/85", Cat: SleepingCat, catSize: "w-20" },
 } as const;
 
 type Props = {
@@ -71,9 +72,10 @@ export default function ItemSection({
           </div>
         )}
         {groups.length === 0 && !showForm && (
-          <p className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted-foreground">
-            まだ登録がありません
-          </p>
+          <div className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted-foreground">
+            <colors.Cat className={cn("mx-auto mb-3", colors.catSize)} />
+            <p>まだ登録がありません</p>
+          </div>
         )}
         {groups.map((group) => (
           <div key={group.categoryId ?? "uncategorized"} className="border-t border-border pt-3">

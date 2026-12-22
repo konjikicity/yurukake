@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
+import { CatHead } from "@/components/Cat";
 
 const INK = "var(--foreground)";
-const SKY = "var(--background)";
 const CLOTH = "var(--card)";
 
 const lineY = (x: number) => 34 + 4 * 16 * (x / 320) * (1 - x / 320);
@@ -34,25 +34,6 @@ function Cloth({ x, width, height, fill, children }: { x: number; width: number;
       {children}
       <Peg x={x + 7} />
       <Peg x={x + width - 7} />
-    </g>
-  );
-}
-
-function CatHead({ x, y, asleep }: { x: number; y: number; asleep?: boolean }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <path d="M-21 -4 L-19 -25 Q-18 -28 -15 -26 L-5 -17 H5 L15 -26 Q18 -28 19 -25 L21 -4 Z" fill={INK} />
-      <ellipse rx="23" ry="19" fill={INK} />
-      {asleep ? (
-        <path d="M-14 0 Q-10 4 -6 0 M6 0 Q10 4 14 0" fill="none" stroke={SKY} strokeWidth="2" strokeLinecap="round" />
-      ) : (
-        <g fill={SKY}>
-          <circle cx="-9" cy="-1" r="2.6" />
-          <circle cx="9" cy="-1" r="2.6" />
-        </g>
-      )}
-      <path d="M-4 7 Q-2 10 0 7 Q2 10 4 7" fill="none" stroke={SKY} strokeWidth="1.8" strokeLinecap="round" />
-      <circle cx="0" cy="5" r="2" fill="var(--expense)" />
     </g>
   );
 }

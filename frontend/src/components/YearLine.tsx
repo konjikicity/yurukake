@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { layoutYearLine, type Peg, type YearLineMonth } from "@/lib/year-line";
+import { RopeCat } from "@/components/Cat";
+import { layoutYearLine, sagAt, type Peg, type YearLineMonth } from "@/lib/year-line";
 import { manYen } from "@/lib/chart";
 import { yen } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -12,6 +13,8 @@ type Props = {
   compact?: boolean;
   className?: string;
 };
+
+const CAT_POSITION = 8 / 12;
 
 const shortYen = (value: number) => (value < 0 ? `-${manYen(-value)}` : manYen(value));
 
@@ -77,6 +80,12 @@ export default function YearLine({ year, data, today = new Date(), sample, compa
           vectorEffect="non-scaling-stroke"
         />
       </svg>
+      {sample && (
+        <RopeCat
+          className={cn("absolute w-18", !compact && "md:w-28")}
+          style={{ left: `${CAT_POSITION * 100}%`, top: `calc(0.75rem + var(--sag) * ${sagAt(CAT_POSITION)})` }}
+        />
+      )}
       <ol className="absolute inset-0" aria-hidden={sample || undefined}>
         {pegs.map((peg) => {
           const linked = !sample && (peg.recorded || !peg.future);

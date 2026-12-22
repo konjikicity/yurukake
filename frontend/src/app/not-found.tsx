@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { SittingCat } from "@/components/Cat";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
     <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-24 md:px-8 md:py-32">
+      <SittingCat className="w-28" />
       <h1 className="text-3xl font-bold">ページが見つかりません</h1>
       <p className="text-sm text-muted-foreground">
         アドレスが変わったか、消えてしまったみたいです。

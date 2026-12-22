@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { SleepingCat } from "@/components/Cat";
 import { Button } from "@/components/ui/button";
 
 type Props = {
@@ -16,6 +17,7 @@ export default function ErrorPage({ error, reset }: Props) {
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-24 md:px-8 md:py-32">
+      <SleepingCat className="w-40" />
       <h1 className="text-3xl font-bold">うまく読み込めませんでした</h1>
       <p className="text-sm text-muted-foreground">
         少し時間をおいて、もう一度ためしてみてください。
