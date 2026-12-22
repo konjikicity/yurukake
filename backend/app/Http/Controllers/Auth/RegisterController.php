@@ -12,6 +12,8 @@ class RegisterController extends Controller
 {
     public function __invoke(Request $request, GuestService $guests): JsonResponse
     {
+        abort_unless(config('auth.registration_enabled'), 403, '新規登録は現在利用できません。');
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',

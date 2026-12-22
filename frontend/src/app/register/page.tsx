@@ -1,12 +1,10 @@
 import AuthShell from "@/components/AuthShell";
-import GuestEntry from "@/components/GuestEntry";
-import RegisterForm from "@/components/RegisterForm";
+import RegisterClosed from "@/components/RegisterClosed";
 
 export default function RegisterPage() {
   return (
     <AuthShell>
-      <RegisterForm />
-      <GuestEntry />
+      <RegisterClosed />
     </AuthShell>
   );
 }
